@@ -1,0 +1,376 @@
+.app-shell {
+  min-height: 100vh;
+}
+
+.app-content {
+  min-height: 100vh;
+  margin-left: var(--sidebar-width);
+  padding: 38px clamp(24px, 3.5vw, 48px) 64px;
+}
+
+.page-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.page-stack--narrow {
+  max-width: 640px;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.page-header__eyebrow {
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.page-header__title {
+  font-size: clamp(26px, 2.5vw, 34px);
+  font-weight: 650;
+}
+
+.page-header__description {
+  max-width: 580px;
+  margin-top: 7px;
+  color: var(--muted-strong);
+  font-size: 13.5px;
+}
+
+.page-header__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.page-header__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.sidebar {
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-width);
+  height: 100dvh;
+  padding: 22px 14px 16px;
+  border-right: 1px solid var(--line);
+  background: #fbfbf9;
+}
+
+.sidebar__brand {
+  padding: 2px 8px 24px;
+}
+
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sidebar__nav-label {
+  padding: 0 10px;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sidebar__nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 6px;
+  color: var(--muted-strong);
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    background 140ms ease,
+    color 140ms ease;
+}
+
+.sidebar__nav-link svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  color: var(--muted);
+}
+
+.sidebar__nav-link:hover {
+  background: var(--surface-tint);
+  color: var(--ink);
+}
+
+.sidebar__nav-link--active {
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  font-weight: 600;
+}
+
+.sidebar__nav-link--active svg {
+  color: var(--brand);
+}
+
+.sidebar__spacer {
+  flex: 1;
+}
+
+.sidebar__docs-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  color: var(--muted-strong);
+  font-size: 12px;
+  transition: background 140ms ease;
+}
+
+.sidebar__docs-link:hover {
+  background: var(--surface-tint);
+  color: var(--ink);
+}
+
+.sidebar__docs-link svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--muted);
+}
+
+.sidebar__docs-link span {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-weight: 500;
+}
+
+.sidebar__docs-link small {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.sidebar__user {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.sidebar__user-details {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.sidebar__user-details strong {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar__user-details span {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mobile-topbar,
+.bottom-nav {
+  display: none;
+}
+
+.app-boot {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--page);
+}
+
+.app-boot p {
+  color: var(--muted-strong);
+  font-size: 13px;
+}
+
+.not-found-card {
+  display: flex;
+  min-height: 380px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 48px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  text-align: center;
+}
+
+.not-found-card__icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  background: var(--surface-tint);
+  color: var(--muted-strong);
+  place-items: center;
+}
+
+.not-found-card__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.not-found-card h2 {
+  font-size: 22px;
+}
+
+.not-found-card p {
+  max-width: 400px;
+  margin: 8px 0 20px;
+  color: var(--muted-strong);
+  font-size: 13.5px;
+}
+
+@media (max-width: 1080px) {
+  .sidebar {
+    display: none;
+  }
+
+  .app-content {
+    margin-left: 0;
+    padding: 88px 24px 100px;
+  }
+
+  .mobile-topbar {
+    position: fixed;
+    z-index: 50;
+    top: 0;
+    right: 0;
+    left: 0;
+    display: flex;
+    height: 62px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--line);
+    background: #fbfbf9;
+  }
+
+  .mobile-topbar__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .bottom-nav {
+    position: fixed;
+    z-index: 50;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 6px max(10px, env(safe-area-inset-left))
+      calc(6px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: #fbfbf9;
+  }
+
+  .bottom-nav__link {
+    display: flex;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 3px;
+    border-radius: 6px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .bottom-nav__link svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .bottom-nav__link--active {
+    color: var(--brand);
+  }
+}
+
+@media (max-width: 720px) {
+  .app-content {
+    padding: 82px 16px 94px;
+  }
+
+  .page-stack {
+    gap: 18px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .page-header__title {
+    font-size: 26px;
+  }
+
+  .page-header__description {
+    font-size: 13px;
+  }
+
+  .page-header__actions {
+    width: 100%;
+  }
+
+  .page-header__actions > .button,
+  .page-header__actions > .text-link {
+    width: auto;
+  }
+
+  .mobile-topbar {
+    padding: 0 16px;
+  }
+}

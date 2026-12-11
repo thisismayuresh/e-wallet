@@ -1,0 +1,357 @@
+.transfer-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(290px, 0.72fr);
+  align-items: start;
+  gap: 16px;
+}
+
+.transfer-card {
+  padding: 22px;
+}
+
+.form-section-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.form-section-heading:not(:first-child) {
+  padding-top: 14px;
+  margin-top: 2px;
+  border-top: 1px solid var(--line);
+}
+
+.form-section-heading__step {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface-soft);
+  color: var(--muted-strong);
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 600;
+  place-items: center;
+}
+
+.form-section-heading h2 {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.form-section-heading p {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.recipient-lookup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 11px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-soft);
+}
+
+.recipient-lookup > div {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.recipient-lookup strong {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.recipient-lookup > div > span {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recipient-lookup--loading {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.transfer-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-soft);
+}
+
+.transfer-summary__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--muted-strong);
+  font-size: 11.5px;
+}
+
+.transfer-summary__row strong {
+  color: var(--ink);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.transfer-summary__row--muted {
+  color: var(--muted);
+}
+
+.transfer-summary__row--muted strong {
+  color: var(--muted-strong);
+  font-weight: 400;
+}
+
+.transfer-summary__rate {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  color: var(--muted-strong);
+  font-size: 10.5px;
+}
+
+.transfer-summary__rate svg {
+  flex: none;
+}
+
+.transfer-sidebar {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.limit-card--sidebar {
+  min-height: 0;
+  padding: 18px;
+}
+
+.limit-card--sidebar .card-heading h2 {
+  font-size: 24px;
+}
+
+.limit-card--sidebar .progress {
+  margin-top: 20px;
+}
+
+.security-card {
+  padding: 18px;
+}
+
+.security-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.security-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.security-list li > svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  margin-top: 1px;
+  color: var(--muted-strong);
+}
+
+.security-list li span {
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+
+.security-list li strong {
+  display: block;
+  margin-bottom: 1px;
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.transfer-sidebar__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 0 3px;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.transfer-sidebar__note svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin-top: 1px;
+}
+
+.success-card {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 40px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  text-align: center;
+}
+
+.success-card__icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  background: var(--success-soft);
+  color: var(--success);
+  place-items: center;
+}
+
+.success-card__icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.success-card h2 {
+  font-size: 24px;
+  letter-spacing: -0.03em;
+}
+
+.success-card > p {
+  max-width: 430px;
+  margin-top: 8px;
+  color: var(--muted-strong);
+  font-size: 13px;
+}
+
+.success-details {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  text-align: left;
+}
+
+.success-details > div {
+  padding: 12px 14px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.success-details > div:nth-child(2n) {
+  border-right: 0;
+}
+
+.success-details > div:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+.success-details dt {
+  margin-bottom: 3px;
+  color: var(--muted);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.success-details dd {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+}
+
+.success-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+@media (max-width: 1120px) {
+  .transfer-layout {
+    grid-template-columns: minmax(0, 1.3fr) minmax(270px, 0.7fr);
+  }
+}
+
+@media (max-width: 880px) {
+  .transfer-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .transfer-sidebar {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .transfer-sidebar__note {
+    grid-column: 1 / -1;
+    padding: 0 2px;
+  }
+}
+
+@media (max-width: 720px) {
+  .transfer-card {
+    padding: 18px;
+  }
+
+  .transfer-sidebar {
+    display: flex;
+  }
+
+  .success-card {
+    padding: 28px 18px;
+  }
+
+  .success-card h2 {
+    font-size: 22px;
+  }
+
+  .success-details {
+    grid-template-columns: 1fr;
+  }
+
+  .success-details > div,
+  .success-details > div:nth-child(2n),
+  .success-details > div:nth-last-child(-n + 2) {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .success-details > div:last-child {
+    border-bottom: 0;
+  }
+}
