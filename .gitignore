@@ -10,3 +10,4 @@ coverage/
 .vscode/
 backend/.agents/
 backend/.claude/
+requirements.md

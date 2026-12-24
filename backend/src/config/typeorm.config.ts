@@ -2,6 +2,8 @@ import { ConfigService } from '@nestjs/config';
 import { TypeOrmModuleOptions } from '@nestjs/typeorm';
 import { SnakeNamingStrategy } from 'typeorm-naming-strategies';
 import { InitialSchema1720000000000 } from '@/database/migrations/1720000000000-initial-schema';
+import { CreateOrders1720000000001 } from '@/database/migrations/1720000000001-create-orders';
+import { AddOrderFields1720000000002 } from '@/database/migrations/1720000000002-add-order-fields';
 
 export function createTypeOrmOptions(
   configService: ConfigService,
@@ -18,7 +20,11 @@ export function createTypeOrmOptions(
     autoLoadEntities: true,
     synchronize: false,
     migrationsRun: configService.get<boolean>('DATABASE_MIGRATIONS_RUN', true),
-    migrations: [InitialSchema1720000000000],
+    migrations: [
+      InitialSchema1720000000000,
+      CreateOrders1720000000001,
+      AddOrderFields1720000000002,
+    ],
     namingStrategy: new SnakeNamingStrategy(),
     ssl: shouldUseSsl ? { rejectUnauthorized: false } : false,
     retryAttempts: 10,

@@ -92,6 +92,7 @@ The frontend is a single-page application served by Nginx in Docker or by Vite i
 │   │   ├── common/            # Filters, guards, interceptors, money helpers
 │   │   ├── config/            # Environment validation, TypeORM, Swagger
 │   │   ├── database/          # Migration and deterministic seed
+│   │   ├── entities/          # Centralized TypeORM entities and index barrel
 │   │   └── modules/
 │   │       ├── auth/
 │   │       ├── users/
@@ -124,25 +125,17 @@ The frontend is a single-page application served by Nginx in Docker or by Vite i
 ### Prerequisites
 
 - Node.js 22+ (tested with Node 24)
-- pnpm 10+ (enabled automatically through Corepack in the Docker images)
+- pnpm 12+ (Corepack uses the version pinned in `package.json` inside Docker)
 - PostgreSQL 14+ locally, or Docker with Compose
 
-### Option 1: Docker Compose
+### Option 1: Docker Compose (PostgreSQL + Redis)
 
 ```bash
 cp .env.example .env
-docker compose up --build -d
-docker compose exec api pnpm run seed:prod
+docker compose up -d
 ```
 
-Open:
-
-- Frontend: `http://localhost:5173`
-- API: `http://localhost:3000/api/v1`
-- Swagger: `http://localhost:3000/api/docs`
-- Health: `http://localhost:3000/api/v1/health`
-
-Compose runs PostgreSQL, the API, and an Nginx-served frontend. The database is created by the `db` service, so no local PostgreSQL installation is required. The API applies migrations on startup. The seed command is safe to rerun because the demo transactions use stable idempotency keys.
+Compose runs only PostgreSQL and Redis. Start the backend and frontend locally as shown in the next section.
 
 To stop the stack:
 
@@ -158,10 +151,10 @@ docker compose down -v
 
 ### Option 2: Local Development
 
-Start PostgreSQL using Docker:
+Start PostgreSQL and Redis using Docker:
 
 ```bash
-docker compose up -d db
+docker compose up -d db redis
 ```
 
 Then start the API:
@@ -205,6 +198,10 @@ Copy `backend/.env.example` to `backend/.env`.
 | `DATABASE_SSL` | `false` | Enable TLS for PostgreSQL |
 | `JWT_SECRET` | required | Signing secret; use at least 32 random characters |
 | `JWT_EXPIRES_IN_SECONDS` | `86400` | Access-token lifetime |
+| `REDIS_HOST` | `localhost` | Redis host for BullMQ queues |
+| `REDIS_PORT` | `6379` | Redis port |
+| `REDIS_PASSWORD` | empty | Redis password, if required |
+| `REDIS_DB` | `0` | Redis database index |
 | `CORS_ORIGIN` | `http://localhost:5173,http://localhost:4173` | Comma-separated browser origins |
 | `DAILY_TRANSACTION_LIMIT_USD` | `10000` | Daily outgoing limit |
 | `HIGH_VALUE_THRESHOLD_USD` | `2500` | Fraud high-value threshold |
@@ -220,8 +217,17 @@ Copy `.env.example` to `.env` in the repository root.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `JWT_SECRET` | development fallback | API signing secret |
+| `POSTGRES_HOST` | `localhost` | Local PostgreSQL host used by external tools |
 | `POSTGRES_PORT` | `5432` | Host port exposed by the PostgreSQL container |
+| `POSTGRES_DB` | `ewallet` | PostgreSQL database name |
+| `POSTGRES_USER` | `ewallet` | PostgreSQL username |
+| `POSTGRES_PASSWORD` | `ewallet` | PostgreSQL password |
+| `POSTGRES_URL` | `postgresql://ewallet:ewallet@localhost:5432/ewallet` | Full local PostgreSQL connection URL |
+| `REDIS_HOST` | `localhost` | Local Redis host used by external tools |
+| `REDIS_PORT` | `6379` | Host port exposed by the Redis container |
+| `REDIS_PASSWORD` | empty | Redis password, if configured |
+| `REDIS_DB` | `0` | Redis database index |
+| `REDIS_URL` | `redis://localhost:6379/0` | Full local Redis connection URL |
 
 ## API Overview
 
@@ -411,7 +417,7 @@ pnpm run format:check
 | Fraud detection | Rule-based scoring and `FLAGGED` status with reasons |
 | Rate limiting | Global per-user/IP limits and stricter auth limits |
 | PostgreSQL and TypeORM | Migrations, entities, indexes, constraints, pessimistic locks |
-| Docker support | Multi-stage API/web images and Compose stack |
+| Docker support | Compose stack for PostgreSQL and Redis; API and frontend run locally |
 | Documentation and demo | This README, Swagger, screenshots, and walkthrough video |
 | Frontend | React/Vite SPA with auth, dashboard, transfer, activity, rates, and mobile layouts |
 

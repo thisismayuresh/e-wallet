@@ -5,68 +5,33 @@ services:
     image: postgres:16-alpine
     container_name: ewallet-db
     environment:
-      POSTGRES_DB: ewallet
-      POSTGRES_USER: ewallet
-      POSTGRES_PASSWORD: ewallet
+      POSTGRES_DB: ${POSTGRES_DB:-ewallet}
+      POSTGRES_USER: ${POSTGRES_USER:-ewallet}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ewallet}
     ports:
       - '${POSTGRES_PORT:-5432}:5432'
     volumes:
       - ewallet_pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U ewallet -d ewallet']
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-ewallet} -d ${POSTGRES_DB:-ewallet}']
       interval: 5s
       timeout: 5s
       retries: 10
 
-  api:
-    build:
-      context: ./backend
-    container_name: ewallet-api
+  redis:
+    image: redis:7-alpine
+    container_name: ewallet-redis
     environment:
-      NODE_ENV: production
-      PORT: 3000
-      DATABASE_HOST: db
-      DATABASE_PORT: 5432
-      DATABASE_NAME: ewallet
-      DATABASE_USER: ewallet
-      DATABASE_PASSWORD: ewallet
-      DATABASE_MIGRATIONS_RUN: 'true'
-      DATABASE_SSL: 'false'
-      JWT_SECRET: ${JWT_SECRET:-local-compose-secret-change-before-production-2f7a8b9c}
-      JWT_EXPIRES_IN_SECONDS: 86400
-      CORS_ORIGIN: http://localhost:5173,http://localhost:4173
-      DAILY_TRANSACTION_LIMIT_USD: 10000
-      HIGH_VALUE_THRESHOLD_USD: 2500
-      VELOCITY_WINDOW_MINUTES: 10
-      VELOCITY_MAX_OUTGOING_TRANSACTIONS: 5
-      HIGH_VALUE_VELOCITY_COUNT: 3
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+    command: >
+      sh -c 'if [ -n "$$REDIS_PASSWORD" ]; then exec redis-server --appendonly no --requirepass "$$REDIS_PASSWORD"; else exec redis-server --appendonly no; fi'
     ports:
-      - '3000:3000'
-    depends_on:
-      db:
-        condition: service_healthy
+      - '${REDIS_PORT:-6379}:6379'
     healthcheck:
-      test:
-        [
-          'CMD',
-          'node',
-          '-e',
-          "fetch('http://localhost:3000/api/v1/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
-        ]
-      interval: 10s
+      test: ['CMD-SHELL', 'if [ -n "$$REDIS_PASSWORD" ]; then redis-cli -a "$$REDIS_PASSWORD" ping; else redis-cli ping; fi']
+      interval: 5s
       timeout: 5s
       retries: 10
-      start_period: 20s
-
-  web:
-    build:
-      context: ./frontend
-    container_name: ewallet-web
-    ports:
-      - '5173:80'
-    depends_on:
-      api:
-        condition: service_healthy
 
 volumes:
   ewallet_pgdata:

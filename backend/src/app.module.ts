@@ -1,6 +1,8 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { BullModule } from '@nestjs/bullmq';
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
+import Redis from 'ioredis';
 import { JwtModule } from '@nestjs/jwt';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { TypeOrmModule } from '@nestjs/typeorm';
@@ -10,19 +12,30 @@ import { UserThrottlerGuard } from '@/common/guards/user-throttler.guard';
 import { ResponseEnvelopeInterceptor } from '@/common/interceptors/response-envelope.interceptor';
 import { validateEnvironment } from '@/config/env.validation';
 import { createTypeOrmOptions } from '@/config/typeorm.config';
+import { REDIS_CLIENT } from '@/config/redis.config';
 import { AuthModule } from '@/modules/auth/auth.module';
 import { ExchangeRatesModule } from '@/modules/exchange-rates/exchange-rates.module';
 import { HealthModule } from '@/modules/health/health.module';
+import { RedisModule } from '@/modules/redis/redis.module';
 import { TransactionsModule } from '@/modules/transactions/transactions.module';
 import { UsersModule } from '@/modules/users/users.module';
 import { WalletsModule } from '@/modules/wallets/wallets.module';
 import { FraudModule } from '@/modules/fraud/fraud.module';
+import { OrdersModule } from './modules/orders/orders.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
       validate: validateEnvironment,
+    }),
+    RedisModule,
+    BullModule.forRootAsync({
+      imports: [RedisModule],
+      inject: [REDIS_CLIENT],
+      useFactory: (redisClient: Redis) => ({
+        connection: redisClient,
+      }),
     }),
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
@@ -62,6 +75,7 @@ import { FraudModule } from '@/modules/fraud/fraud.module';
     ]),
     AuthModule,
     UsersModule,
+    OrdersModule,
     WalletsModule,
     ExchangeRatesModule,
     FraudModule,

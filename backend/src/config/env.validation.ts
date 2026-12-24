@@ -22,6 +22,11 @@ export function validateEnvironment(
     }),
     JWT_EXPIRES_IN_SECONDS: Joi.number().integer().positive().default(86400),
 
+    REDIS_HOST: Joi.string().default('localhost'),
+    REDIS_PORT: Joi.number().integer().min(1).max(65535).default(6379),
+    REDIS_PASSWORD: Joi.string().allow('').optional(),
+    REDIS_DB: Joi.number().integer().min(0).default(0),
+
     CORS_ORIGIN: Joi.string().default('http://localhost:5173'),
 
     DAILY_TRANSACTION_LIMIT_USD: Joi.number().positive().default(10000),
