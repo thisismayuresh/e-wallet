@@ -83,6 +83,7 @@ export class InitialSchema1720000000000 implements MigrationInterface {
       )
     `);
 
+
     await queryRunner.query(`
       CREATE INDEX "IDX_transactions_user_created_at"
         ON "transactions" ("user_id", "created_at" DESC)
